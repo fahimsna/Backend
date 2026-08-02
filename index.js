@@ -57,4 +57,36 @@ app.delete("/student-delete/:id",async (request,response)=>{
     response.send(resObj);
 })
 
+app.put("/student-update/:id", async (request, response) => {
+
+    let { id } = request.params;
+
+    let obj = {
+        sName: request.body.sName,
+        sEmail: request.body.sEmail,
+    };
+
+    let myDB = await dbConnection;
+    let studentCollection = myDB.collection("students");
+
+    let updateRes = await studentCollection.updateOne(
+        { _id: new ObjectId(id) },
+        {
+            $set: {
+                sName: obj.sName,
+                sEmail: obj.sEmail
+            }
+        }
+    );
+
+    let resObj = {
+        status: 1,
+        msg: "Data Updated",
+        updateRes
+    };
+
+    response.send(resObj);
+});
+
+
 app.listen("8002");
