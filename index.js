@@ -4,11 +4,21 @@ let app=express();
 
 app.use(express.json());
 
-app.get("/student-read",(req,res)=>{
-    res.send("Student View API");
+app.get("/student-read", async(request,response)=>{
+    let myDB=await dbConnection;
+    let studentCollection=myDB.collection("students");
+    
+    
+    let data=await  studentCollection.find().toArray();
+    let resObj={
+        status:1,
+        msg:"Student List",
+        data:data
+    }
+    response.send(resObj);
 })
 
-app.post("/student-insert",async (req,res)=>{
+app.post("/student-insert",async (request,response)=>{
     let myDB=await dbConnection;
     let studentCollection=myDB.collection("students");
     let obj={
