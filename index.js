@@ -61,10 +61,17 @@ app.put("/student-update/:id", async (request, response) => {
 
     let { id } = request.params;
 
-    let obj = {
-        sName: request.body.sName,
-        sEmail: request.body.sEmail,
-    };
+    let { sName, sEmail } = request.body;
+
+    let obj = {};
+
+    if (sName !== "" && sName !== undefined && sName !== null) {
+        obj["sName"] = sName;
+    }
+
+    if (sEmail !== "" && sEmail !== undefined && sEmail !== null) {
+        obj["sEmail"] = sEmail;
+    }
 
     let myDB = await dbConnection;
     let studentCollection = myDB.collection("students");
@@ -72,10 +79,7 @@ app.put("/student-update/:id", async (request, response) => {
     let updateRes = await studentCollection.updateOne(
         { _id: new ObjectId(id) },
         {
-            $set: {
-                sName: obj.sName,
-                sEmail: obj.sEmail
-            }
+            $set: obj
         }
     );
 
@@ -87,6 +91,5 @@ app.put("/student-update/:id", async (request, response) => {
 
     response.send(resObj);
 });
-
 
 app.listen("8002");
